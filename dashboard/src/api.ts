@@ -147,6 +147,25 @@ export type TurnResult = {
   conversation: Conversation;
 };
 
+export type ConnectorStatus = {
+  slug: string;
+  label: string;
+  state: string;
+  state_label: string;
+  headline: string;
+  detail: string;
+  can_receive: boolean;
+  can_send: boolean;
+  needs: string[];
+  connected: boolean;
+};
+
+export type ConnectorsResponse = {
+  connectors: ConnectorStatus[];
+  telegram_polling: boolean;
+  notice: string;
+};
+
 export type Health = {
   status: string;
   version: string;
@@ -156,6 +175,7 @@ export type Health = {
   database: string;
   blocklist_online: boolean;
   telegram_token_present: boolean;
+  connectors?: Record<string, string>;
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -202,4 +222,6 @@ export const api = {
   createExport: (caseId: string, fmt: string) =>
     request<ExportRecord>(`/cases/${caseId}/exports?fmt=${fmt}`, { method: "POST" }),
   verify: (exportId: string) => request<VerifyResult>(`/exports/${exportId}/verify`),
+  connectors: () => request<ConnectorsResponse>("/connectors"),
+  checkTelegram: () => request<ConnectorStatus>("/connectors/telegram/check", { method: "POST" }),
 };
