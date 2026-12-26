@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Runtime data and exports (synthetic only, never commit)
+data/
+.env
+
+# Node
+node_modules/
+dist/
