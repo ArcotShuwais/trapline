@@ -136,7 +136,17 @@ export default function App() {
         ) : null}
 
         {route.page === "cases" || !activeId ? (
-          <Cases cases={cases} busy={busy} onOpen={(id) => navigate(`/case/${id}`)} onLoadDemo={() => void loadDemo()} />
+          <Cases
+            cases={cases}
+            busy={busy}
+            onOpen={(id) => navigate(`/case/${id}`)}
+            onLoadDemo={() => void loadDemo()}
+            onCreate={async (body) => {
+              const created = await api.createCase(body);
+              await load();
+              navigate(`/case/${created.id}`);
+            }}
+          />
         ) : route.page === "monitor" ? (
           <Monitor caseId={route.caseId} />
         ) : route.page === "graph" ? (
