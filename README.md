@@ -17,31 +17,47 @@ synthetic.
   Instagram and X.
 - Stage 4: browsing agent with a headless browser, two synthetic test shops and a
   Web agent panel.
-- Stage 5: docs and demo script.
+- Stage 5: demo seed, docs, screenshots and a full bug pass.
 
-## Start (one command)
+## From clone to running app, five commands
 
 ```bash
-./scripts/dev.sh
+1  git clone https://github.com/ArcotShuwais/trapline.git
+2  cd trapline
+3  bash scripts/dev.sh              # installs Python and node packages on the first run
+4  open http://localhost:3000       # dashboard, also works on your phone
+5  bash scripts/seed.sh --reset     # three synthetic cases, then press Refresh
 ```
 
-If the file is not marked executable after a clone, run `bash scripts/dev.sh` instead.
+That is the whole setup. No key, no database server, no paid service. The reply model
+runs in `mock` mode by default: deterministic, offline, and free.
 
 - Dashboard: `http://localhost:3000`
-- API: `http://localhost:8000/api/health`
+- API health: `http://localhost:8000/api/health`
 - API docs: `http://localhost:8000/docs`
 - Test shops: `http://localhost:8000/shops`
 
-The first run installs Python and node packages. After that the command starts both
-parts. No key is needed: the reply model runs in `mock` mode, which is deterministic
-and works with no internet.
+Run the two shell scripts with `bash` so they work even when the clone loses the
+executable bit. Step 5 is optional: without it the dashboard shows an empty state and
+**New case** or **Load demo case** makes the first case.
 
-Open the dashboard and press **Load demo case** to add one synthetic case.
+The web agent needs one extra step, once per machine:
+
+```bash
+python -m playwright install chromium
+TRAPLINE_WEB_AGENT=1 bash scripts/dev.sh
+```
+
+## Demo and design docs
+
+- `docs/DEMO.md`: the exact click order for a five-minute stage demo.
+- `docs/ARCHITECTURE.md`: the four agents mapped to their files, and the cost story.
+- `docs/screenshots/`: every screen, taken from the seeded data.
 
 ## Screens
 
-- **Cases**: the case list, with type, status and last activity, and the platform
-  connection list.
+- **Cases**: the case list, with type, status and last activity, the platform
+  connection list, and **New case** for a fresh file with a police-style number.
 - **CASE**: suspect profile, approved scope, transcripts, evidence chips, controls.
 - **LIVE**: the live decoy chat with the five stages, pause, takeover and stop.
 - **MAP**: the link map. Click a line or a row to read the reason and strength.
@@ -94,6 +110,13 @@ cd backend && ../.venv/bin/pytest -q
 cd dashboard && npm run build
 ```
 
+A full browser click-through is in `scripts/e2e.py`. With the app running and the seed
+loaded, it clicks every screen and button, runs the exports and checks their hashes:
+
+```bash
+.venv/bin/python scripts/e2e.py
+```
+
 ## Optional settings
 
 Copy `.env.example` values into your environment, or save them as project secrets.
@@ -117,8 +140,8 @@ Copy `.env.example` values into your environment, or save them as project secret
 ```
 backend/   FastAPI app, agents, connectors, shops, tests
 dashboard/ Vite + React + TypeScript dashboard
-scripts/   dev.sh (one command) and shots.py (local screenshots)
-docs/      screenshots and design notes
+scripts/   dev.sh (one command), seed.sh (demo data), e2e.py (browser click-through)
+docs/      DEMO.md, ARCHITECTURE.md and screenshots
 ```
 
 Design tokens for the whole dashboard live in `dashboard/src/tokens.css`.
