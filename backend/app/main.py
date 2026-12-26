@@ -9,7 +9,7 @@ from . import __version__
 from .config import load_settings
 from .db import init_db
 from .connectors.telegram import RUNTIME as TELEGRAM
-from .routers import cases, chat, connectors, intel, system
+from .routers import cases, chat, connectors, intel, shops, system, web_agent
 
 
 def create_app() -> FastAPI:
@@ -45,6 +45,8 @@ def create_app() -> FastAPI:
     application.include_router(chat.router)
     application.include_router(intel.router)
     application.include_router(connectors.router)
+    application.include_router(shops.router)
+    application.include_router(web_agent.router)
 
     @application.get("/")
     def root() -> dict:

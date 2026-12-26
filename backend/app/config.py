@@ -42,6 +42,9 @@ class Settings:
     whatsapp_token: str
     whatsapp_phone_number_id: str
     messenger_page_token: str
+    web_agent_enabled: bool
+    web_agent_max_steps: int
+    web_agent_page_timeout: float
 
     @property
     def exports_dir(self) -> Path:
@@ -77,4 +80,7 @@ def load_settings() -> Settings:
         whatsapp_token=os.environ.get("WHATSAPP_TOKEN", "").strip(),
         whatsapp_phone_number_id=os.environ.get("WHATSAPP_PHONE_NUMBER_ID", "").strip(),
         messenger_page_token=os.environ.get("MESSENGER_PAGE_TOKEN", "").strip(),
+        web_agent_enabled=_flag("TRAPLINE_WEB_AGENT", "0"),
+        web_agent_max_steps=int(_num("TRAPLINE_WEB_MAX_STEPS", 6)),
+        web_agent_page_timeout=_num("TRAPLINE_WEB_TIMEOUT", 20.0),
     )
