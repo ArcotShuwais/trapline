@@ -9,9 +9,10 @@ synthetic.
 
 ## Status
 
-- Stage 1: backend core, done. Case model, scope gate, 5-state decoy loop, 4 agents,
+- Stage 1: backend core. Case model, scope gate, 5-state decoy loop, 4 agents,
   extraction with confidence tags, correlation graph, PDF/CSV/XLSX exports.
-- Stage 2 to 5: dashboard, Telegram connector, e-commerce agent, seeds and docs.
+- Stage 2: investigator dashboard in the signal map style, on port 3000.
+- Stage 3 to 5: Telegram connector, e-commerce agent, docs and demo script.
 
 ## Start (one command)
 
@@ -19,16 +20,29 @@ synthetic.
 ./scripts/dev.sh
 ```
 
-The API runs on port 8000. Health check: `http://localhost:8000/api/health`.
-Interactive docs: `http://localhost:8000/docs`.
+- Dashboard: `http://localhost:3000`
+- API: `http://localhost:8000/api/health`
+- API docs: `http://localhost:8000/docs`
 
-No key is needed. With no environment set, the reply model runs in `mock` mode:
-deterministic, offline, and good enough for a full demo.
+The first run installs Python and node packages. After that the command starts both
+parts. No key is needed: the reply model runs in `mock` mode, which is deterministic
+and works with no internet.
+
+Open the dashboard and press **Load demo case** to add one synthetic case.
+
+## Screens
+
+- **Cases**: the case list, with type, status and last activity.
+- **CASE**: suspect profile, approved scope, transcripts, evidence chips, controls.
+- **LIVE**: the live decoy chat with the five stages, pause, takeover and stop.
+- **MAP**: the link map. Click a line or a row to read the reason and strength.
+- **FILES**: one-click PDF, CSV and XLSX, plus a hash check for each file.
 
 ## Tests
 
 ```bash
 cd backend && ../.venv/bin/pytest -q
+cd dashboard && npm run build
 ```
 
 ## Optional settings
@@ -43,13 +57,16 @@ Copy `.env.example` values into your environment, or save them as project secret
 - `TELEGRAM_BOT_TOKEN` is picked up at boot when present (used from Stage 3).
 - `DATABASE_URL` for Postgres. Default is a SQLite file in `data/`.
 
-## API quick look
+## Folders
 
-```bash
-curl -X POST localhost:8000/api/admin/seed
-curl localhost:8000/api/cases
-curl -X POST "localhost:8000/api/cases/<case_id>/exports?fmt=pdf"
 ```
+backend/   FastAPI app, agents, connectors, tests
+dashboard/ Vite + React + TypeScript dashboard
+scripts/   dev.sh (one command) and shots.py (local screenshots)
+docs/      screenshots and design notes
+```
+
+Design tokens for the whole dashboard live in `dashboard/src/tokens.css`.
 
 ## Legal
 
