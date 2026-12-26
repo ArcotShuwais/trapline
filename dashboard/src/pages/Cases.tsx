@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { CaseSummary } from "../api";
 import Connectors from "../components/Connectors";
 import { Panel, Pill, STATUS_PLAIN, formatUtc, relative } from "../components/ui";
@@ -7,7 +8,24 @@ export default function Cases(props: {
   busy: boolean;
   onOpen: (id: string) => void;
   onLoadDemo: () => void;
+  onCreate: (body: { category: string; subject_profile: string }) => Promise<void>;
 }) {
+  const [formOpen, setFormOpen] = useState(false);
+  const [category, setCategory] = useState("investment fraud");
+  const [profile, setProfile] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  async function create() {
+    setSaving(true);
+    try {
+      await props.onCreate({ category, subject_profile: profile });
+      setFormOpen(false);
+      setProfile("");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <div className="content">
       <div className="rows">
@@ -26,13 +44,52 @@ export default function Cases(props: {
           flush
           accent
           actions={
-            <button className="btn small" disabled={props.busy} onClick={props.onLoadDemo}>
-              Load demo case
-            </button>
+            <div className="btn-row">
+              <button className="btn small" onClick={() => setFormOpen((open) => !open)}>
+                {formOpen ? "Close" : "New case"}
+              </button>
+              <button className="btn small" disabled={props.busy} onClick={props.onLoadDemo}>
+                Load demo case
+              </button>
+            </div>
           }
         >
+          {formOpen ? (
+            <div style={{ padding: "10px 12px", borderBottom: "1px solid var(--line)" }}>
+              <div className="form-row">
+                <div className="field" style={{ flex: 1 }}>
+                  <label htmlFor="nc-cat">Type of crime</label>
+                  <input
+                    id="nc-cat"
+                    className="input"
+                    value={category}
+                    onChange={(event) => setCategory(event.target.value)}
+                  />
+                </div>
+              </div>
+              <div className="field">
+                <label htmlFor="nc-prof">What the complaint says</label>
+                <textarea
+                  id="nc-prof"
+                  className="textarea"
+                  rows={2}
+                  value={profile}
+                  onChange={(event) => setProfile(event.target.value)}
+                />
+              </div>
+              <div className="btn-row">
+                <button className="btn primary" disabled={saving} onClick={() => void create()}>
+                  {saving ? "Saving..." : "Open this case"}
+                </button>
+                <span className="hint">
+                  A case number is made for you. Approve the scope before any reply is allowed. Synthetic data only.
+                </span>
+              </div>
+            </div>
+          ) : null}
+
           {props.cases.length === 0 ? (
-            <div className="empty">No cases open.</div>
+            <div className="empty">No cases open. Press "New case" or "Load demo case".</div>
           ) : (
             <div className="scroll-x">
               <table className="tbl">
