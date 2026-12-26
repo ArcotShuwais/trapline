@@ -20,6 +20,8 @@ synthetic.
 ./scripts/dev.sh
 ```
 
+If the file is not marked executable after a clone, run `bash scripts/dev.sh` instead.
+
 - Dashboard: `http://localhost:3000`
 - API: `http://localhost:8000/api/health`
 - API docs: `http://localhost:8000/docs`
