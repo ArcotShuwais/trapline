@@ -39,6 +39,7 @@ TOKEN_RE = re.compile(r"[a-z]{3,}")
 class GraphResult:
     nodes: list[dict] = field(default_factory=list)
     edges: list[dict] = field(default_factory=list)
+    indicator_links: list[dict] = field(default_factory=list)
     clusters: list[dict] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     requires_human_review: bool = True
@@ -47,6 +48,7 @@ class GraphResult:
         return {
             "nodes": self.nodes,
             "edges": self.edges,
+            "indicator_links": self.indicator_links,
             "clusters": self.clusters,
             "warnings": self.warnings,
             "requires_human_review": self.requires_human_review,
@@ -191,6 +193,7 @@ def build_graph(db: Session, case_id: str, persist: bool = True) -> GraphResult:
             graph.add_edge(left, right, key=LINK_BEHAVIOURAL, strength=strength, kind=LINK_BEHAVIOURAL)
 
     # Indicator nodes, for the map. They never merge accounts by themselves.
+    indicator_links: list[dict] = []
     for (kind, value), owners in sorted(shared.items()):
         if not owners:
             continue
@@ -198,6 +201,7 @@ def build_graph(db: Session, case_id: str, persist: bool = True) -> GraphResult:
         graph.add_node(node_id, kind="indicator", indicator_kind=kind, label=value)
         for ref in owners:
             graph.add_edge(ref, node_id, key="observed_on", kind="observed_on")
+            indicator_links.append({"source": ref, "target": node_id, "kind": kind})
 
     clusters: list[dict] = []
     account_graph = nx.Graph()
@@ -205,9 +209,13 @@ def build_graph(db: Session, case_id: str, persist: bool = True) -> GraphResult:
     for edge in edges:
         if edge["type"] == LINK_EXACT:
             account_graph.add_edge(edge["source"], edge["target"])
-    for number, component in enumerate(nx.connected_components(account_graph), start=1):
-        if len(component) < 2:
-            continue
+    groups = [
+        component
+        for component in nx.connected_components(account_graph)
+        if len(component) >= 2
+    ]
+    groups.sort(key=lambda component: sorted(component)[0])
+    for number, component in enumerate(groups, start=1):
         component_edges = [
             edge
             for edge in edges
@@ -260,7 +268,9 @@ def build_graph(db: Session, case_id: str, persist: bool = True) -> GraphResult:
         warnings.append(
             "Some links use behaviour only. They are weaker than an exact identifier match and must not be used alone."
         )
-    return GraphResult(nodes=nodes, edges=edges, clusters=clusters, warnings=warnings)
+    return GraphResult(
+        nodes=nodes, edges=edges, indicator_links=indicator_links, clusters=clusters, warnings=warnings
+    )
 
 
 def tag_counts(db: Session, case_id: str) -> dict[str, int]:
