@@ -760,6 +760,13 @@ select {
   cursor: pointer;
 }
 
+/* Cards and labels are drawn above the lines. They carry no click of their own,
+   so let clicks fall through to the line hit area beneath them. */
+.graph-wrap svg rect,
+.graph-wrap svg text {
+  pointer-events: none;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
