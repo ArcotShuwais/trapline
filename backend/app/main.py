@@ -8,7 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import __version__
 from .config import load_settings
 from .db import init_db
-from .routers import cases, chat, intel, system
+from .connectors.telegram import RUNTIME as TELEGRAM
+from .routers import cases, chat, connectors, intel, system
 
 
 def create_app() -> FastAPI:
@@ -29,13 +30,21 @@ def create_app() -> FastAPI:
 
     @application.on_event("startup")
     def _startup() -> None:  # pragma: no cover - uvicorn hook
-        load_settings().ensure_dirs()
+        settings.ensure_dirs()
         init_db()
+        # The Telegram reader starts only when a token is present. No token, no thread.
+        if settings.telegram_bot_token and settings.telegram_poll:
+            TELEGRAM.start(settings)
+
+    @application.on_event("shutdown")
+    def _shutdown() -> None:  # pragma: no cover - uvicorn hook
+        TELEGRAM.stop()
 
     application.include_router(system.router)
     application.include_router(cases.router)
     application.include_router(chat.router)
     application.include_router(intel.router)
+    application.include_router(connectors.router)
 
     @application.get("/")
     def root() -> dict:

@@ -37,6 +37,11 @@ class Settings:
     reply_max_sentences: int
     context_window: int
     telegram_bot_token: str
+    telegram_poll: bool
+    meta_verify_token: str
+    whatsapp_token: str
+    whatsapp_phone_number_id: str
+    messenger_page_token: str
 
     @property
     def exports_dir(self) -> Path:
@@ -67,4 +72,9 @@ def load_settings() -> Settings:
         reply_max_sentences=int(_num("TRAPLINE_REPLY_MAX_SENTENCES", 2)),
         context_window=int(_num("TRAPLINE_CONTEXT_WINDOW", 6)),
         telegram_bot_token=os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(),
+        telegram_poll=_flag("TRAPLINE_TELEGRAM_POLL", "1"),
+        meta_verify_token=os.environ.get("META_VERIFY_TOKEN", "").strip(),
+        whatsapp_token=os.environ.get("WHATSAPP_TOKEN", "").strip(),
+        whatsapp_phone_number_id=os.environ.get("WHATSAPP_PHONE_NUMBER_ID", "").strip(),
+        messenger_page_token=os.environ.get("MESSENGER_PAGE_TOKEN", "").strip(),
     )

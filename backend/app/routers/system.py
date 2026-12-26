@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from .. import __version__
 from ..config import Settings, load_settings
 from ..db import get_db
+from ..connectors.status import all_statuses
 from ..deps import get_bundle
 from ..llm.factory import ModelBundle
 from ..seed import seed_demo
@@ -28,6 +29,7 @@ def health(settings: Settings = Depends(load_settings), bundle: ModelBundle = De
         "data_dir": str(settings.data_dir),
         "blocklist_online": settings.blocklist_online,
         "telegram_token_present": bool(settings.telegram_bot_token),
+        "connectors": {status.slug: status.state for status in all_statuses(settings)},
         "reply_max_words": settings.reply_max_words,
         "context_window": settings.context_window,
     }
