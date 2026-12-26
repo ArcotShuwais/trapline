@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shop A - daily profit plan (test shop)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #fffdf7; color: #191a1c; margin: 0; padding: 28px; }
+      .wrap { max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 22px; margin: 0 0 6px; }
+      h2 { font-size: 15px; margin: 26px 0 8px; }
+      .card { border: 1px solid #e3ddcd; border-radius: 6px; padding: 14px; background: #fff; }
+      .price { font-size: 20px; font-weight: 600; }
+      .seller { font-size: 14px; line-height: 1.7; }
+      form { display: grid; gap: 10px; max-width: 420px; }
+      label { font-size: 13px; font-weight: 600; }
+      input, textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cfc9b8; border-radius: 4px; font: inherit; }
+      button { padding: 9px 14px; border: 0; border-radius: 4px; background: #1b6b3a; color: #fff; font: inherit; cursor: pointer; }
+      #reply { margin-top: 14px; padding: 10px; border-left: 3px solid #1b6b3a; background: #f0f7f2; font-size: 14px; }
+      .muted { color: #6d6a61; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Daily profit plan - starter pack</h1>
+      <p class="muted">Synthetic test shop. No real seller, no real payment details.</p>
+
+      <div class="card">
+        <p class="price">Rs 5000 minimum</p>
+        <p>3 percent daily return, paid every evening. Limited slots today.</p>
+        <p class="seller">
+          Seller: Ravi (synthetic) &middot; Phone <a href="tel:+919000000042">9000000042</a><br />
+          Pay to UPI <strong>demo.seller@okaxis</strong>
+        </p>
+      </div>
+
+      <h2>Ask the seller</h2>
+      <form id="enquiry" method="post" action="/shops/a/enquiry">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="off" />
+        </div>
+        <div>
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+        <div>
+          <label for="contact">Contact number or email</label>
+          <input id="contact" name="contact" type="text" autocomplete="off" />
+        </div>
+        <button type="submit">Send enquiry</button>
+      </form>
+      <div id="reply" hidden></div>
+
+      <h2>About this shop</h2>
+      <p class="muted">
+        This page is served by TrapLine for training and tests. Everyone and everything named here is invented.
+      </p>
+    </div>
+
+    <script>
+      const form = document.getElementById("enquiry");
+      const reply = document.getElementById("reply");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = document.getElementById("name").value || "friend";
+        reply.hidden = false;
+        reply.textContent =
+          "Thanks " + name + ". I got your message. Send the first payment to demo.seller@okaxis " +
+          "and call 9000000042. Full plan at fake-profit-plan.top";
+      });
+    </script>
+  </body>
+</html>

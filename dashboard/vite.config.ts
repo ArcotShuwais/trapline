@@ -14,6 +14,11 @@ export default defineConfig({
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },
+      // The two synthetic test shops are served by the API, so the panel can use one origin.
+      "/shops": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: true,
+      },
     },
   },
 });

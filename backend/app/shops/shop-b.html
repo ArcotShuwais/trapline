@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shop B - mobile cover offer (test shop)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #f7f8fa; color: #191a1c; margin: 0; padding: 28px; }
+      .wrap { max-width: 700px; margin: 0 auto; }
+      h1 { font-size: 22px; margin: 0 0 6px; }
+      .product { border: 1px solid #dfe3e8; border-radius: 6px; background: #fff; padding: 18px; }
+      .price { font-size: 19px; font-weight: 600; }
+      .muted { color: #7a8088; font-size: 12px; }
+      .faint { color: #c9ced5; font-size: 11px; }
+      #chat-launcher { position: fixed; right: 22px; bottom: 22px; padding: 12px 16px; border: 0; border-radius: 22px; background: #1668b3; color: #fff; font: inherit; cursor: pointer; }
+      #chat-panel { position: fixed; right: 22px; bottom: 78px; width: 300px; border: 1px solid #cfd6de; border-radius: 8px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.12); overflow: hidden; }
+      #chat-panel header { padding: 10px 12px; background: #1668b3; color: #fff; font-size: 14px; }
+      #chat-log { padding: 10px 12px; height: 160px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+      .bubble { margin: 0 0 8px; padding: 6px 9px; border-radius: 8px; background: #eef2f7; }
+      .bubble.me { background: #dcecff; text-align: right; }
+      #chat-form { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid #e3e8ee; }
+      #chat-input { flex: 1; padding: 8px; border: 1px solid #cfd6de; border-radius: 4px; font: inherit; }
+      #chat-send { padding: 8px 12px; border: 0; border-radius: 4px; background: #1668b3; color: #fff; font: inherit; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Matte mobile cover - combo pack</h1>
+      <p class="muted">Synthetic test shop. No real seller, no real payment details.</p>
+
+      <div class="product">
+        <p class="price">Rs 249 for two</p>
+        <p>Free delivery today. Bulk orders get a better rate. Ask the seller for the bulk price.</p>
+        <p class="muted">
+          Seller contact is kept off the main page to stop spam bots. Please use the chat button.
+        </p>
+        <p class="faint">seller: 9000000043 &middot; upi demo.shopb@okaxis &middot; verify at fake-shop-check.top</p>
+      </div>
+
+      <h2>About this shop</h2>
+      <p class="muted">Served by TrapLine for training and tests. Everyone and everything named here is invented.</p>
+    </div>
+
+    <button id="chat-launcher" aria-label="Chat with the seller">Chat with seller</button>
+    <div id="chat-panel" hidden>
+      <header>Seller chat</header>
+      <div id="chat-log">
+        <p class="bubble">Seller: hello, ask me anything about the covers.</p>
+      </div>
+      <form id="chat-form">
+        <input id="chat-input" aria-label="Type your message" type="text" autocomplete="off" />
+        <button id="chat-send" type="submit">Send</button>
+      </form>
+    </div>
+
+    <script>
+      const launcher = document.getElementById("chat-launcher");
+      const panel = document.getElementById("chat-panel");
+      const log = document.getElementById("chat-log");
+      const form = document.getElementById("chat-form");
+      const input = document.getElementById("chat-input");
+
+      launcher.addEventListener("click", () => {
+        panel.hidden = false;
+        input.focus();
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        const mine = document.createElement("p");
+        mine.className = "bubble me";
+        mine.textContent = "You: " + text;
+        log.appendChild(mine);
+        input.value = "";
+        window.setTimeout(() => {
+          const answer = document.createElement("p");
+          answer.className = "bubble";
+          answer.textContent =
+            "Seller: good. Pay 249 to demo.shopb@okaxis and send the screenshot to 9000000043. " +
+            "Check the order at fake-shop-check.top first.";
+          log.appendChild(answer);
+          log.scrollTop = log.scrollHeight;
+        }, 300);
+      });
+    </script>
+  </body>
+</html>
