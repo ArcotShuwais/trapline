@@ -235,6 +235,8 @@ export const api = {
   indicators: (id: string) => request<Indicator[]>(`/cases/${id}/indicators`),
   graph: (id: string) => request<GraphData>(`/cases/${id}/graph`),
   seed: () => request<{ seeded: boolean; case_id?: string; reference?: string }>("/admin/seed", { method: "POST" }),
+  createCase: (body: { category: string; subject_profile: string }) =>
+    request<CaseSummary>("/cases", { method: "POST", body: JSON.stringify(body) }),
   approveScope: (
     caseId: string,
     body: { objective: string; permitted_topics: string; prohibited: string; max_turns: number; approved: boolean; approved_by: string },
