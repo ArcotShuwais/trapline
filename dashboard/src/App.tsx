@@ -7,12 +7,14 @@ import CaseDetail from "./pages/CaseDetail";
 import Monitor from "./pages/Monitor";
 import Graph from "./pages/Graph";
 import Exports from "./pages/Exports";
+import WebAgent from "./pages/WebAgent";
 
 const NAV = [
   { key: "case", label: "CASE" },
   { key: "monitor", label: "LIVE" },
   { key: "graph", label: "MAP" },
   { key: "exports", label: "FILES" },
+  { key: "web", label: "WEB" },
 ] as const;
 
 export default function App() {
@@ -139,6 +141,8 @@ export default function App() {
           <Monitor caseId={route.caseId} />
         ) : route.page === "graph" ? (
           <Graph caseId={route.caseId} />
+        ) : route.page === "web" ? (
+          <WebAgent caseId={route.caseId} />
         ) : route.page === "exports" ? (
           <Exports caseId={route.caseId} />
         ) : (
