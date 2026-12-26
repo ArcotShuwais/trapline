@@ -1,0 +1,47 @@
+/* TrapLine design tokens. Change the look here and nowhere else.
+   Signal map look: graphite base, hairline structure, one cyan accent. */
+
+:root {
+  /* Base surfaces */
+  --bg: #0b0d10;
+  --panel: #0f1216;
+  --panel-2: #12161b;
+  --panel-3: #161b21;
+  --line: #1f252d;
+  --line-strong: #2b333d;
+
+  /* Text */
+  --ink: #dfe6ee;
+  --ink-mid: #a8b3c0;
+  --ink-dim: #78838f;
+  --ink-faint: #55606b;
+
+  /* Signal colours. Cyan is the only accent. Violet only marks cross-platform links. */
+  --cyan: #4de3ff;
+  --cyan-soft: rgba(77, 227, 255, 0.12);
+  --violet: #9d7bff;
+  --violet-soft: rgba(157, 123, 255, 0.14);
+  --amber: #f0b429;
+  --amber-soft: rgba(240, 180, 41, 0.12);
+  --red: #ff4d5e;
+  --red-soft: rgba(255, 77, 94, 0.14);
+  --green: #3ddc97;
+
+  /* Shape and rhythm */
+  --radius: 4px;
+  --hair: 1px;
+  --gap: 12px;
+  --gap-lg: 18px;
+  --pad: 14px;
+  --pad-sm: 8px;
+
+  /* Type. System stacks only, no font CDN, so it boots offline. */
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-ui: 13px;
+  --fs-small: 11.5px;
+  --fs-micro: 10px;
+  --fs-title: 19px;
+  --fs-big: 26px;
+}
