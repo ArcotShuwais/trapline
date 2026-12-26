@@ -15,7 +15,9 @@ synthetic.
 - Stage 3: platform connectors. Telegram bot (long polling), Meta webhook for WhatsApp
   Cloud API and Messenger test mode, and two clearly marked placeholders for
   Instagram and X.
-- Stage 4 to 5: e-commerce agent, docs and demo script.
+- Stage 4: browsing agent with a headless browser, two synthetic test shops and a
+  Web agent panel.
+- Stage 5: docs and demo script.
 
 ## Start (one command)
 
@@ -28,6 +30,7 @@ If the file is not marked executable after a clone, run `bash scripts/dev.sh` in
 - Dashboard: `http://localhost:3000`
 - API: `http://localhost:8000/api/health`
 - API docs: `http://localhost:8000/docs`
+- Test shops: `http://localhost:8000/shops`
 
 The first run installs Python and node packages. After that the command starts both
 parts. No key is needed: the reply model runs in `mock` mode, which is deterministic
@@ -43,6 +46,8 @@ Open the dashboard and press **Load demo case** to add one synthetic case.
 - **LIVE**: the live decoy chat with the five stages, pause, takeover and stop.
 - **MAP**: the link map. Click a line or a row to read the reason and strength.
 - **FILES**: one-click PDF, CSV and XLSX, plus a hash check for each file.
+- **WEB**: start the browsing agent on a test shop, watch the steps, read the halt
+  reason and the evidence it found.
 
 ## Connectors
 
@@ -58,6 +63,29 @@ service, and no token is ever shown on screen or written to a log.
   the POST request takes messages. A bad payload is ignored with a plain message.
 - **Instagram and X**: placeholders only, marked "Pending platform approval". They
   never claim to be connected.
+
+## Web agent
+
+The browsing agent opens one seller page in a headless browser, finds the contact
+route by generic rules only (a chat opener by role and label, a form with inputs and
+a submit button, or a mailto and tel link), sends the opener, reads the answer and
+records every step as a message on the case. Evidence and tags are the same as the
+rest of the pipeline.
+
+It stops with one plain sentence on a CAPTCHA, a login wall, a page with no contact
+route, or a timeout. It never solves a CAPTCHA, never logs in and never opens a link
+the seller sends. A step cap and a page timeout are always set.
+
+It is off by default. To use it:
+
+```bash
+python -m playwright install chromium   # once, needs internet
+export TRAPLINE_WEB_AGENT=1
+./scripts/dev.sh
+```
+
+The test shops are served by the same app: `/shops/a` (enquiry form), `/shops/b`
+(chat widget), `/shops/captcha`, `/shops/login`. All seller details are fake.
 
 ## Tests
 
@@ -80,12 +108,14 @@ Copy `.env.example` values into your environment, or save them as project secret
 - `META_VERIFY_TOKEN`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`,
   `MESSENGER_PAGE_TOKEN` for the Meta webhook at `/api/connectors/meta/webhook`.
 - `TRAPLINE_TELEGRAM_POLL=0` keeps the saved token but turns the reader off.
+- `TRAPLINE_WEB_AGENT=1` turns the browsing agent on. `TRAPLINE_WEB_MAX_STEPS` and
+  `TRAPLINE_WEB_TIMEOUT` set the step cap and the page timeout.
 - `DATABASE_URL` for Postgres. Default is a SQLite file in `data/`.
 
 ## Folders
 
 ```
-backend/   FastAPI app, agents, connectors, tests
+backend/   FastAPI app, agents, connectors, shops, tests
 dashboard/ Vite + React + TypeScript dashboard
 scripts/   dev.sh (one command) and shots.py (local screenshots)
 docs/      screenshots and design notes
