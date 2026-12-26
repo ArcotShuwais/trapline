@@ -19,9 +19,19 @@ from ..schemas import (
     message_dict,
     scope_dict,
 )
-from ..timeutil import utcnow
+from ..timeutil import to_utc_str, utcnow
 
 router = APIRouter(prefix="/api", tags=["cases"])
+
+
+def _activity(db: Session, case_id: str) -> dict:
+    """Last activity and conversation count, for the case list."""
+    row = db.execute(
+        select(func.max(Conversation.updated_at), func.count(Conversation.id)).where(
+            Conversation.case_id == case_id
+        )
+    ).one()
+    return {"last_activity_at": to_utc_str(row[0]), "conversation_count": int(row[1] or 0)}
 
 
 def _next_reference(db: Session) -> str:
@@ -59,7 +69,12 @@ def create_case(body: CaseCreate, db: Session = Depends(get_db)) -> dict:
 @router.get("/cases")
 def list_cases(db: Session = Depends(get_db)) -> list[dict]:
     cases = db.scalars(select(Case).order_by(Case.created_at.desc())).all()
-    return [case_dict(case) for case in cases]
+    payloads = []
+    for case in cases:
+        payload = case_dict(case)
+        payload.update(_activity(db, case.id))
+        payloads.append(payload)
+    return payloads
 
 
 @router.get("/cases/{case_id}")
@@ -69,6 +84,7 @@ def get_case(case_id: str, db: Session = Depends(get_db)) -> dict:
         raise HTTPException(404, "Case not found.")
     scope = db.scalar(select(Scope).where(Scope.case_id == case_id))
     payload = case_dict(case)
+    payload.update(_activity(db, case_id))
     payload["scope"] = scope_dict(scope)
     return payload
 
