@@ -59,9 +59,11 @@ def main() -> None:
         shot("05-graph-selected.png")
 
         page.goto(f"{BASE}/#/case/{main_case}/exports", wait_until="networkidle")
-        page.wait_for_selector("table.tbl", timeout=15000)
-        verify = page.get_by_role("button", name="Verify").first
-        verify.click()
+        for label in ("PDF case file", "CSV evidence list", "XLSX workbook"):
+            page.get_by_role("button", name=label).click()
+            page.wait_for_timeout(1500)
+        page.wait_for_selector("table.tbl tbody tr", timeout=15000)
+        page.get_by_role("button", name="Verify").first.click()
         page.wait_for_timeout(1200)
         shot("06-exports.png")
 
