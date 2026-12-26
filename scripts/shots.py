@@ -30,7 +30,7 @@ def main() -> None:
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1160, "height": 760}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1360, "height": 860}, device_scale_factor=1)
 
         def shot(name: str) -> None:
             page.wait_for_timeout(800)
