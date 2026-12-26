@@ -166,6 +166,39 @@ export type ConnectorsResponse = {
   notice: string;
 };
 
+export type WebAgentStatus = {
+  enabled: boolean;
+  max_steps: number;
+  page_timeout_seconds: number;
+  browser_ready: boolean;
+  browser_detail: string;
+  notice: string;
+};
+
+export type WebStep = { number: number; action: string; detail: string; at: string };
+
+export type WebIndicator = {
+  id: string;
+  kind: string;
+  value: string;
+  tag: string;
+  blocklist_status: string;
+};
+
+export type WebRun = {
+  id: string;
+  case_id: string;
+  url: string;
+  status: string;
+  reason: string;
+  steps: WebStep[];
+  indicators: WebIndicator[];
+  conversation_id: string;
+  started_at: string;
+  finished_at: string;
+  step_count: number;
+};
+
 export type Health = {
   status: string;
   version: string;
@@ -224,4 +257,11 @@ export const api = {
   verify: (exportId: string) => request<VerifyResult>(`/exports/${exportId}/verify`),
   connectors: () => request<ConnectorsResponse>("/connectors"),
   checkTelegram: () => request<ConnectorStatus>("/connectors/telegram/check", { method: "POST" }),
+  webAgentStatus: () => request<WebAgentStatus>("/web-agent/status"),
+  startWebRun: (caseId: string, url: string, opener: string) =>
+    request<{ run: WebRun }>(`/cases/${caseId}/web-agent/run`, {
+      method: "POST",
+      body: JSON.stringify({ url, opener }),
+    }).then((response) => response.run),
+  webAgentLatest: (caseId: string) => request<{ run: WebRun | null }>(`/cases/${caseId}/web-agent/latest`),
 };
