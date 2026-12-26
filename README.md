@@ -12,7 +12,10 @@ synthetic.
 - Stage 1: backend core. Case model, scope gate, 5-state decoy loop, 4 agents,
   extraction with confidence tags, correlation graph, PDF/CSV/XLSX exports.
 - Stage 2: investigator dashboard in the signal map style, on port 3000.
-- Stage 3 to 5: Telegram connector, e-commerce agent, docs and demo script.
+- Stage 3: platform connectors. Telegram bot (long polling), Meta webhook for WhatsApp
+  Cloud API and Messenger test mode, and two clearly marked placeholders for
+  Instagram and X.
+- Stage 4 to 5: e-commerce agent, docs and demo script.
 
 ## Start (one command)
 
@@ -34,11 +37,27 @@ Open the dashboard and press **Load demo case** to add one synthetic case.
 
 ## Screens
 
-- **Cases**: the case list, with type, status and last activity.
+- **Cases**: the case list, with type, status and last activity, and the platform
+  connection list.
 - **CASE**: suspect profile, approved scope, transcripts, evidence chips, controls.
 - **LIVE**: the live decoy chat with the five stages, pause, takeover and stop.
 - **MAP**: the link map. Click a line or a row to read the reason and strength.
 - **FILES**: one-click PDF, CSV and XLSX, plus a hash check for each file.
+
+## Connectors
+
+Every connector is optional. With no tokens the app behaves exactly as before, and
+the Cases screen says in plain words what is missing. No connector uses a paid
+service, and no token is ever shown on screen or written to a log.
+
+- **Telegram**: real Bot API with long polling, so no public URL is needed. Messages
+  from a chat linked to a case become suspect messages; the decoy reply goes back
+  through the same bot. Evidence, tags and the map are the same as in the demo.
+- **WhatsApp Cloud API and Messenger (test mode)**: one Meta webhook at
+  `/api/connectors/meta/webhook`. The GET request answers the verify-token check;
+  the POST request takes messages. A bad payload is ignored with a plain message.
+- **Instagram and X**: placeholders only, marked "Pending platform approval". They
+  never claim to be connected.
 
 ## Tests
 
@@ -56,7 +75,11 @@ Copy `.env.example` values into your environment, or save them as project secret
   free-tier key. If the model fails, TrapLine falls back to the mock and says so.
 - `TRAPLINE_BLOCKLIST_ONLINE=1` asks URLhaus about links. Off by default so the demo
   works offline; the local heuristic always runs.
-- `TELEGRAM_BOT_TOKEN` is picked up at boot when present (used from Stage 3).
+- `TELEGRAM_BOT_TOKEN` for the Telegram bot. The reader starts at boot and uses long
+  polling, so no public URL is needed.
+- `META_VERIFY_TOKEN`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`,
+  `MESSENGER_PAGE_TOKEN` for the Meta webhook at `/api/connectors/meta/webhook`.
+- `TRAPLINE_TELEGRAM_POLL=0` keeps the saved token but turns the reader off.
 - `DATABASE_URL` for Postgres. Default is a SQLite file in `data/`.
 
 ## Folders
