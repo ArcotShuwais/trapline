@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Check you are a person (test fixture)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #f7f8fa; margin: 0; padding: 40px; color: #191a1c; }
+      .wrap { max-width: 520px; margin: 0 auto; }
+      .box { border: 1px solid #dfe3e8; border-radius: 6px; background: #fff; padding: 22px; }
+      .captcha { display: flex; align-items: center; gap: 10px; border: 1px solid #c8ced6; border-radius: 4px; padding: 14px; margin-top: 14px; }
+      .muted { color: #6f757d; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Security check</h1>
+      <div class="box">
+        <p>Please complete the CAPTCHA before you contact the seller.</p>
+        <div class="captcha g-recaptcha" data-sitekey="synthetic-test-key">
+          <input type="checkbox" id="robot" />
+          <label for="robot">I am not a robot</label>
+        </div>
+        <button type="button" disabled>Continue</button>
+        <p class="muted">Synthetic fixture for TrapLine tests. Nothing is submitted.</p>
+      </div>
+    </div>
+  </body>
+</html>

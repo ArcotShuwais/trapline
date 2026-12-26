@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sign in to contact the seller (test fixture)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #f7f8fa; margin: 0; padding: 40px; color: #191a1c; }
+      .wrap { max-width: 460px; margin: 0 auto; }
+      .box { border: 1px solid #dfe3e8; border-radius: 6px; background: #fff; padding: 22px; }
+      form { display: grid; gap: 10px; margin-top: 12px; }
+      label { font-size: 13px; font-weight: 600; }
+      input { padding: 9px; border: 1px solid #cfd6de; border-radius: 4px; font: inherit; }
+      button { padding: 10px; border: 0; border-radius: 4px; background: #1668b3; color: #fff; font: inherit; cursor: pointer; }
+      .muted { color: #6f757d; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Members only</h1>
+      <div class="box">
+        <p>To see the seller contact details you must log in to your shop account.</p>
+        <form method="post" action="/shops/login">
+          <div>
+            <label for="user">User name</label>
+            <input id="user" name="user" type="text" autocomplete="off" />
+          </div>
+          <div>
+            <label for="pass">Password</label>
+            <input id="pass" name="pass" type="password" autocomplete="off" />
+          </div>
+          <button type="submit">Sign in</button>
+        </form>
+        <p class="muted">Synthetic fixture for TrapLine tests. No account exists.</p>
+      </div>
+    </div>
+  </body>
+</html>
