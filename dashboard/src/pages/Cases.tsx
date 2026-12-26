@@ -1,4 +1,5 @@
 import type { CaseSummary } from "../api";
+import Connectors from "../components/Connectors";
 import { Panel, Pill, STATUS_PLAIN, formatUtc, relative } from "../components/ui";
 
 export default function Cases(props: {
@@ -86,6 +87,8 @@ export default function Cases(props: {
             </ul>
           </Panel>
         </div>
+
+        <Connectors />
       </div>
     </div>
   );

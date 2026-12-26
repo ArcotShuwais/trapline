@@ -13,7 +13,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 def main(case_id: str) -> None:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1160, "height": 760}, device_scale_factor=1)
 
         def shot(name: str) -> None:
             page.wait_for_timeout(700)
