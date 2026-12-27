@@ -127,7 +127,7 @@ class TelegramRuntime:
             headline="Not connected",
             detail=(
                 "No Telegram bot token was found. Save TELEGRAM_BOT_TOKEN in the project secrets, "
-                "then restart with ./scripts/dev.sh. The rest of the demo works without it."
+                "then press Check Telegram here. The rest of the demo works without it."
             ),
             needs=("TELEGRAM_BOT_TOKEN",),
         )
@@ -148,8 +148,8 @@ class TelegramRuntime:
             state=STATE_IDLE,
             headline="Token saved, connector off",
             detail=(
-                "The bot token is saved but the reader is not running. Press Check again, or restart "
-                "with ./scripts/dev.sh."
+                "The bot token is saved but the reader is not running. Press Check Telegram to "
+                "start it."
             ),
             needs=(),
         )
